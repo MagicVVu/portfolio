@@ -142,3 +142,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+UI design references
+Flux Academy, Copy these 21 Hero Section Designs: https://www.youtube.com/watch?v=Kg2ioQMjtIA
+Satori Graphics, The FULL 2026 Guide To Layout & Composition For Designers: https://www.youtube.com/watch?v=PKfZ1gnVJ44
+Framer, Holo Shader: https://www.youtube.com/watch?v=gvpnmNprxKo

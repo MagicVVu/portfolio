@@ -54,11 +54,21 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 21% 42%, #fffdf8, transparent 58%),
-    radial-gradient(ellipse at 83% 78%, #d9e4f4, transparent 52%),
-    linear-gradient(126deg, #f8f6f2 8%, #edf2f9 69%, #dee8f5);
+    radial-gradient(ellipse at 18% 25%, #fff 11%, transparent 61%),
+    radial-gradient(ellipse at 73% 67%, #c5d8f6, transparent 67%),
+    linear-gradient(135deg, #f7f9fd 16%, #eaf2ff 73%, #d8e1f5);
   box-shadow: 12px 0 50px #768dad35;
   animation: opening-wipe var(--film-time) cubic-bezier(.33, 1, .68, 1) both;
+}
+
+.opening-veil::before {
+  position: absolute;
+  inset: 14% -3% 17% 8%;
+  border: 1px solid #9db6dd85;
+  border-radius: 50%;
+  mask-image: linear-gradient(153deg, #0000 24%, #000 61%, #0000 87%);
+  transform: rotate(-16deg);
+  content: '';
 }
 
 .opening-veil::after {
@@ -69,70 +79,92 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
   content: '';
 }
 
-.opening-artwork {
+.opening-glass {
   position: absolute;
-  top: 11%;
-  right: clamp(30px, 6vw, 120px);
-  width: min(57%, 1100px);
-  height: min(76%, 850px);
-  margin: 0;
-  overflow: hidden;
+  top: 29%;
+  inset-inline: 0;
+  width: min(76%, 1040px);
+  height: clamp(235px, 42%, 390px);
+  margin-inline: auto;
   pointer-events: none;
   isolation: isolate;
-  border: 1px solid #fff;
-  border-radius: clamp(15px, 2.2vw, 30px);
-  background: linear-gradient(155deg, #d9d9e3, #a8c1d9 73%, #6290bb);
-  box-shadow: 0 17px 60px #42668f36, 0 3px 10px #38526e2a;
+  --plate-corner: clamp(20px, 3.4vw, 48px);
   animation: opening-fold var(--film-time) cubic-bezier(.35, .06, .34, 1) both;
 }
 
-.opening-artwork img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 52% 53%;
-  animation: opening-painting-drift var(--film-time) cubic-bezier(.22, .65, .27, 1) both;
+.opening-glass::before {
+  position: absolute;
+  z-index: -1;
+  inset: -7% 3% 9% 3%;
+  border: 1px solid #f7fbff;
+  border-radius: var(--plate-corner);
+  background: linear-gradient(124deg, #fff7 11%, #7da4e2c2 72%, #b6c2edf7 100%);
+  box-shadow: inset 0 1px #fff, 0 18px 65px #37618b32;
+  transform: rotate(-5deg);
+  content: '';
+  animation: opening-back-plate var(--film-time) var(--ease-out, ease-out) both;
 }
 
-.opening-artwork::after {
+.opening-face {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(112deg, #fff0 36%, #fcf5ff63 48%, #f5fdffae 53%, #fff0 66%);
-  content: '';
-  mix-blend-mode: screen;
-  animation: opening-artwork-glint var(--film-time) ease both;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #fff;
+  border-radius: var(--plate-corner);
+  background:
+    radial-gradient(ellipse at 12% 13%, #fff 6%, #ffffff8f 40%, transparent 70%),
+    linear-gradient(114deg, #f6faff 26%, #dceafe 62%, #a8bfed 89%, #b2c9f0);
+  box-shadow: inset 0 2px 2px #fff, inset 0 -4px 12px #5481bb40, 0 14px 46px #2c528540, 0 2px 7px #2c52852b;
 }
 
-@media (min-width: 721px) {
-  .opening-artwork::before {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    background: linear-gradient(90deg, #faf7ef7a, #faf7ef00 13%);
-    content: '';
-  }
-}
-
-.opening-artwork figcaption {
+.opening-face::before {
   position: absolute;
-  z-index: 1;
-  inset: auto clamp(9px, 1.6vw, 20px) clamp(9px, 1.6vw, 20px) auto;
-  padding: 5px 10px;
-  border-radius: 100px;
-  background: #f6f9fbed;
-  color: #354766;
-  font-size: .75rem;
-  line-height: 1.35;
-  animation: opening-word-exit var(--film-time) ease both;
+  z-index: -1;
+  inset: 0 0 0 42%;
+  background:
+    radial-gradient(circle, #456aaf90 1px, transparent 1.4px) 0 0 / 10px 10px,
+    linear-gradient(127deg, #edf4ff00 18%, #f4effabd 45%, #a4d8f081 66%, #edf4ff00 85%);
+  mask-image: linear-gradient(101deg, transparent 4%, #0003 30%, #000 77%, #0008);
+  content: '';
+}
+
+.opening-face::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(111deg, #fff0 32%, #e1dcff60 44%, #f9feffa6 50%, #bfe6fd48 57%, #fff0 66%);
+  mix-blend-mode: screen;
+  content: '';
+  animation: opening-glass-glint var(--film-time) ease both;
+}
+
+.opening-seal {
+  position: absolute;
+  inset: auto 7% 14% auto;
+  display: grid;
+  place-items: center;
+  width: clamp(27px, 6vw, 62px);
+  aspect-ratio: 1;
+  border: 1px solid #f7fbffdb;
+  border-radius: 50%;
+  background: linear-gradient(138deg, #fdfdff9e, #9ab9e18e);
+  box-shadow: inset 0 1px 2px #ffffffbf, 0 5px 13px #5778ae46;
+}
+
+.opening-seal::before {
+  width: 55%;
+  aspect-ratio: 1;
+  background: #fbfdff;
+  clip-path: polygon(50% 0, 64% 37%, 100% 50%, 64% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  content: '';
 }
 
 .opening-name {
   position: absolute;
   display: flex;
   justify-content: center;
-  inset: 44% auto auto clamp(32px, 7vw, 142px);
+  inset: 49% auto auto 8%;
   margin: 0;
   translate: 0 -50%;
   font: 400 clamp(4.6rem, 11.8vw, 11rem) / 1 'WZH Display', system-ui, sans-serif;
@@ -193,12 +225,14 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
   92% { opacity: .84; }
   100% { transform: var(--opening-target, scale(.38, .25)); opacity: 0; }
 }
-@keyframes opening-painting-drift {
-  from { transform: scale(1.07) translateX(1.5%); }
+@keyframes opening-back-plate {
+  0% { transform: translateY(7%) rotate(-1deg); }
+  35%, 72% { transform: rotate(-5deg); }
+  100% { transform: translateY(7%) rotate(0); }
 }
-@keyframes opening-artwork-glint {
-  0%, 65% { transform: translateX(-100%); opacity: 0; }
-  78% { opacity: .83; }
+@keyframes opening-glass-glint {
+  0%, 28% { transform: translateX(-100%); opacity: 0; }
+  53% { opacity: .72; }
   100% { transform: translateX(90%); opacity: 0; }
 }
 @keyframes opening-letter-rise {
@@ -235,9 +269,9 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
 
 @media (max-width: 720px) {
   :root { --film-time: 2250ms; --wake-time: 650ms; }
-  .opening-name { inset: 72% 16px auto; font-size: clamp(3.9rem, 21vw, 7.25rem); }
+  .opening-glass { top: 33%; width: calc(100% - 36px); height: clamp(188px, 31%, 290px); }
+  .opening-name { inset: 47% 4px auto; font-size: clamp(3.4rem, 16.8vw, 7.25rem); }
   .opening-glyph { animation-duration: 565ms; animation-delay: calc(65ms + var(--letter-index) * 50ms); }
-  .opening-artwork { inset: max(71px, 11%) 16px auto; width: auto; height: 51%; }
   [data-home-opening='wake'] .archive-wake-light { animation-duration: 650ms; }
   [data-home-opening='wake'] .archive-card { animation-duration: 370ms; }
 }
@@ -273,12 +307,13 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
     </main></div>
     <dialog class="home-opening" aria-labelledby="opening-name">
         <div class="opening-veil" aria-hidden="true"></div>
-        <figure class="opening-artwork" aria-hidden="true">
-          <img alt="" width="1440" height="929" decoding="async" fetchpriority="high">
-          <figcaption>Claude Monet · 1903</figcaption>
-        </figure>
         <span class="opening-label" id="opening-name">伍昭翰</span>
-        <p class="opening-name" aria-hidden="true"><span class="opening-letter" style="--letter-index:0"><span class="opening-glyph">伍</span></span><span class="opening-letter" style="--letter-index:1"><span class="opening-glyph">昭</span></span><span class="opening-letter" style="--letter-index:2"><span class="opening-glyph">翰</span></span></p>
+        <div class="opening-glass" aria-hidden="true">
+          <div class="opening-face">
+            <p class="opening-name"><span class="opening-letter" style="--letter-index:0"><span class="opening-glyph">伍</span></span><span class="opening-letter" style="--letter-index:1"><span class="opening-glyph">昭</span></span><span class="opening-letter" style="--letter-index:2"><span class="opening-glyph">翰</span></span></p>
+            <span class="opening-seal"></span>
+          </div>
+        </div>
         <button class="opening-skip" type="button" autofocus>跳过开场 <span aria-hidden="true">→</span></button></dialog>
     <script>(() => {
   const dialog = document.querySelector('.home-opening');
@@ -292,7 +327,7 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
     || navigation === 'back_forward' || (returningFromProject && navigation !== 'reload')) return;
 
   const root = document.documentElement;
-  const artwork = dialog.querySelector('.opening-artwork');
+  const glass = dialog.querySelector('.opening-glass');
   const events = new AbortController();
   const { signal } = events;
   let phaseTimer;
@@ -313,11 +348,11 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
 
     const frame = dialog.getBoundingClientRect();
     const translatedHome = document.getElementById('root').getBoundingClientRect().left;
-    const x = front.left - translatedHome + front.width / 2 - frame.left - artwork.offsetLeft - artwork.offsetWidth / 2;
-    const y = front.top + front.height / 2 - frame.top - artwork.offsetTop - artwork.offsetHeight / 2;
-    const scaleX = front.width / artwork.offsetWidth;
-    const scaleY = front.height / artwork.offsetHeight;
-    artwork.style.setProperty('--opening-target', `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`);
+    const x = front.left - translatedHome + front.width / 2 - frame.left - glass.offsetLeft - glass.offsetWidth / 2;
+    const y = front.top + front.height / 2 - frame.top - glass.offsetTop - glass.offsetHeight / 2;
+    const scaleX = front.width / glass.offsetWidth;
+    const scaleY = front.height / glass.offsetHeight;
+    glass.style.setProperty('--opening-target', `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`);
   }
 
   function finishFilm() {
@@ -353,10 +388,6 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
     }
 
     document.removeEventListener('visibilitychange', start);
-    const painting = artwork.querySelector('img');
-    painting.sizes = '(max-width: 720px) calc(100vw - 32px), 57vw';
-    painting.srcset = './opening/waterloo-720.webp 720w, ./opening/waterloo-1440.webp 1440w';
-    painting.src = './opening/waterloo-720.webp';
     root.dataset.homeOpening = 'film';
     dialog.showModal();
     measureFront();
@@ -371,8 +402,8 @@ html[data-home-opening='film'] #root { animation: opening-screen-arrival var(--f
     event.preventDefault();
     finish(true);
   }, { signal });
-  artwork.addEventListener('animationend', (event) => {
-    if (event.target === artwork && event.animationName === 'opening-fold') finishFilm();
+  glass.addEventListener('animationend', (event) => {
+    if (event.target === glass && event.animationName === 'opening-fold') finishFilm();
   }, { signal });
   window.addEventListener('resize', () => { if (dialog.open) measureFront(); }, { signal });
   window.addEventListener('pagehide', () => finish(), { signal });
